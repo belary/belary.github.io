@@ -1,0 +1,2891 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>流媒体运营后台导航原型</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="流媒体运营后台导航原型" data-srcdoc="&lt;html lang=&quot;zh-CN&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'&quot;&gt;
+&lt;title&gt;流媒体运营后台导航原型&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;style&gt;
+  #streaming-ops-nav .ops-local-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:var(--ops-panel);border-bottom:1px solid var(--ops-line);font-size:13px;}
+  #streaming-ops-nav .ops-local-controls label{display:flex;align-items:center;gap:6px;}
+  #streaming-ops-nav .ops-local-controls select{background:var(--ops-panel);color:var(--ops-text);border:1px solid var(--ops-line);border-radius:4px;padding:4px 7px;font:inherit;}
+  #streaming-ops-nav .ops-local-controls span{margin-left:auto;color:var(--ops-sub);font-size:12px;}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const connectorGlobals = {};
+  if (mockElement != null) {
+    const values = new Map(Object.entries(parse(mockElement.textContent)));
+    mockElement.remove();
+    connectorGlobals.visualizationData = {
+      updates: Array.from(values, ([name, value]) =&gt; ({
+        name,
+        revision: 1,
+        state: &quot;ready&quot;,
+        value: { type: &quot;json&quot;, value },
+      })),
+    };
+    connectorGlobals.visualization = {
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current fixture once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;streaming-ops-nav&quot; aria-label=&quot;流媒体运营后台导航设计&quot;&gt;
+  &lt;style&gt;
+    #streaming-ops-nav{--ops-bg:light-dark(#f5f7fa,#151a21);--ops-panel:light-dark(#ffffff,#1e2630);--ops-text:light-dark(#263445,#e4eaf2);--ops-sub:light-dark(#5c6878,#aebaca);--ops-line:light-dark(#e5e9ef,#384452);--ops-accent:light-dark(#b94b0b,#ffb082);--ops-tint:light-dark(#fff1e7,#382b24);--ops-hover:light-dark(#f1f4f8,#2a3644);color:var(--ops-text);font:14px/1.6 &quot;Segoe UI&quot;,&quot;Microsoft YaHei&quot;,sans-serif;color-scheme:light dark;width:100%;}
+    #streaming-ops-nav *{box-sizing:border-box;}
+    #streaming-ops-nav button,#streaming-ops-nav select{font:inherit;color:inherit;}
+    #streaming-ops-nav .ops-window{background:var(--ops-bg);border:1px solid var(--ops-line);border-radius:9px;}
+    #streaming-ops-nav .ops-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--ops-panel);border-bottom:1px solid var(--ops-line);padding:17px 108px 17px 20px;border-radius:9px 9px 0 0;}
+    #streaming-ops-nav .ops-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;}
+    #streaming-ops-nav .ops-brandmark{color:var(--ops-accent);font-size:12px;letter-spacing:1px;border:1px solid var(--ops-accent);padding:1px 6px;border-radius:4px;}
+    #streaming-ops-nav .ops-context{display:flex;align-items:center;gap:9px;font-size:12px;flex-wrap:wrap;color:var(--ops-sub);}
+    #streaming-ops-nav .ops-context select{border:1px solid var(--ops-line);border-radius:5px;background:var(--ops-panel);padding:4px 7px;font-size:13px;max-width:100%;}
+    #streaming-ops-nav .ops-layout{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:630px;}
+    #streaming-ops-nav .ops-sidebar{padding:13px 9px 20px;background:var(--ops-panel);border-right:1px solid var(--ops-line);border-radius:0 0 0 9px;}
+    #streaming-ops-nav .ops-group{margin-bottom:4px;}
+    #streaming-ops-nav .ops-group-button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;background:transparent;border:0;border-radius:5px;}
+    #streaming-ops-nav .ops-group-button:hover,#streaming-ops-nav .ops-leaf:hover{background:var(--ops-hover);}
+    #streaming-ops-nav .ops-group-button.is-active{color:var(--ops-accent);background:var(--ops-tint);font-weight:600;}
+    #streaming-ops-nav .ops-arrow{margin-left:auto;font-size:12px;color:var(--ops-sub);}
+    #streaming-ops-nav .ops-children{display:grid;gap:2px;padding:4px 0 7px;}
+    #streaming-ops-nav .ops-leaf{display:flex;align-items:center;gap:5px;text-align:left;padding:7px 10px 7px 39px;width:100%;border:0;border-radius:4px;background:transparent;font-size:13px;}
+    #streaming-ops-nav .ops-leaf.is-active{color:var(--ops-accent);background:var(--ops-tint);}
+    #streaming-ops-nav .ops-phase{font-size:11px;color:var(--ops-sub);border:1px solid var(--ops-line);border-radius:3px;padding:0 4px;white-space:nowrap;}
+    #streaming-ops-nav .ops-leaf .ops-phase{margin-left:auto;}
+    #streaming-ops-nav .ops-navfoot{padding:18px 12px 0;border-top:1px solid var(--ops-line);margin-top:16px;color:var(--ops-sub);font-size:12px;}
+    #streaming-ops-nav .ops-main{min-width:0;padding:22px 25px 30px;}
+    #streaming-ops-nav .ops-breadcrumb{color:var(--ops-sub);font-size:12px;margin-bottom:17px;}
+    #streaming-ops-nav .ops-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+    #streaming-ops-nav h2{font-size:23px;font-weight:600;line-height:1.4;margin:0;}
+    #streaming-ops-nav .ops-description{margin:7px 0 22px;color:var(--ops-sub);}
+    #streaming-ops-nav .ops-section{background:var(--ops-panel);border:1px solid var(--ops-line);border-radius:6px;padding:18px 19px;margin-top:17px;}
+    #streaming-ops-nav .ops-section h3{font-size:14px;font-weight:600;margin:0 0 12px;}
+    #streaming-ops-nav .ops-section p{margin:0;}
+    #streaming-ops-nav .ops-table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;font-size:13px;}
+    #streaming-ops-nav .ops-table th{color:var(--ops-sub);font-size:12px;font-weight:500;padding:9px 8px;background:var(--ops-bg);}
+    #streaming-ops-nav .ops-table td{padding:12px 8px;border-bottom:1px solid var(--ops-line);vertical-align:top;overflow-wrap:anywhere;}
+    #streaming-ops-nav .ops-table th:first-child{width:28%;}
+    #streaming-ops-nav .ops-table th:last-child{width:64px;}
+    #streaming-ops-nav .ops-table tbody tr:last-child td{border-bottom:0;}
+    #streaming-ops-nav .ops-link{color:var(--ops-accent);border:0;padding:0;background:transparent;text-align:left;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;}
+    #streaming-ops-nav .ops-link:hover{text-decoration-color:currentColor;}
+    #streaming-ops-nav .ops-back{border:1px solid var(--ops-line);border-radius:5px;background:var(--ops-panel);padding:5px 10px;font-size:12px;}
+    #streaming-ops-nav .ops-detail{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px 14px;font-size:13px;}
+    #streaming-ops-nav .ops-detail dt{color:var(--ops-sub);}
+    #streaming-ops-nav .ops-detail dd{margin:0;overflow-wrap:anywhere;}
+    #streaming-ops-nav .ops-points{margin:0;padding-left:18px;}
+    #streaming-ops-nav .ops-points li+li{margin-top:7px;}
+    #streaming-ops-nav .ops-legend{font-size:12px;color:var(--ops-sub);margin-top:18px;}
+    #streaming-ops-nav [hidden]{display:none!important;}
+    @media(max-width:620px){#streaming-ops-nav .ops-layout{grid-template-columns:1fr;min-height:0;}#streaming-ops-nav .ops-sidebar{border-right:0;border-bottom:1px solid var(--ops-line);border-radius:0;}#streaming-ops-nav .ops-main{padding:18px 15px 24px;}#streaming-ops-nav .ops-topbar{padding:16px 98px 14px 15px;gap:10px;}#streaming-ops-nav .ops-brand{font-size:15px;flex-wrap:wrap;}#streaming-ops-nav .ops-navfoot{display:none;}#streaming-ops-nav .ops-section{padding:14px 12px;}#streaming-ops-nav .ops-detail{grid-template-columns:1fr;gap:4px;}#streaming-ops-nav .ops-detail dd{margin-bottom:11px;}#streaming-ops-nav .ops-table th:first-child{width:34%;}#streaming-ops-nav .ops-table th:last-child{width:46px;}#streaming-ops-nav .ops-group-button,#streaming-ops-nav .ops-leaf{min-height:44px;}#streaming-ops-nav .ops-context select{font-size:16px;}}
+  &lt;/style&gt;
+  &lt;div class=&quot;ops-window&quot;&gt;
+    &lt;header class=&quot;ops-topbar&quot;&gt;
+      &lt;div class=&quot;ops-brand&quot;&gt;&lt;span class=&quot;ops-brandmark&quot;&gt;TDA&lt;/span&gt;流媒体运营平台&lt;/div&gt;
+      &lt;div class=&quot;ops-context&quot;&gt;&lt;label for=&quot;ops-instance&quot;&gt;业务实例&lt;/label&gt;&lt;select id=&quot;ops-instance&quot;&gt;&lt;option value=&quot;tv&quot;&gt;电视 TV&lt;/option&gt;&lt;option value=&quot;radio&quot;&gt;广播 Radio&lt;/option&gt;&lt;/select&gt;&lt;span&gt;菜单设计预览&lt;/span&gt;&lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;ops-layout&quot;&gt;
+      &lt;aside class=&quot;ops-sidebar&quot;&gt;&lt;nav id=&quot;ops-nav&quot; aria-label=&quot;统一运营后台侧边导航&quot;&gt;&lt;/nav&gt;&lt;div class=&quot;ops-navfoot&quot;&gt;一级导航按运营工作划分&lt;br&gt;二级导航进入具体功能&lt;/div&gt;&lt;/aside&gt;
+      &lt;main class=&quot;ops-main&quot; id=&quot;ops-main&quot; aria-live=&quot;polite&quot;&gt;&lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script id=&quot;ops-menu-data&quot; type=&quot;application/json&quot;&gt;
+  [
+    {&quot;id&quot;:&quot;work&quot;,&quot;title&quot;:&quot;工作台&quot;,&quot;icon&quot;:&quot;layout-dashboard&quot;,&quot;intro&quot;:&quot;集中查看当前业务范围内的待办与运行概况。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;W01&quot;,&quot;name&quot;:&quot;运营总览&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;,&quot;review&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;汇总我的配置、发布结果和基础运营指标，快捷进入相关对象。&quot;,&quot;actions&quot;:[&quot;查看当前业务实例的配置与任务概况&quot;,&quot;进入常用功能和最近处理的对象&quot;],&quot;fields&quot;:&quot;业务实例、配置类型、任务状态、统计日期&quot;,&quot;source&quot;:&quot;总体方案第5、18章；当前CMS首页快捷入口&quot;,&quot;boundary&quot;:&quot;只汇总已有数据，不另建一套统计口径。&quot;},
+      {&quot;id&quot;:&quot;W02&quot;,&quot;name&quot;:&quot;我的待办&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;,&quot;review&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;聚合待提交、待审核和待处理任务，并跳转至唯一处理入口。&quot;,&quot;actions&quot;:[&quot;查看分配给我的审核和异常待办&quot;,&quot;进入原对象详情处理，不在此复制一套审核表单&quot;],&quot;fields&quot;:&quot;任务类型、对象名称、当前状态、更新时间&quot;,&quot;source&quot;:&quot;总体方案第5、11、22章&quot;,&quot;boundary&quot;:&quot;仅展示本人或授权范围；编辑与审核职责分离。&quot;}
+    ]},
+    {&quot;id&quot;:&quot;content&quot;,&quot;title&quot;:&quot;内容运营&quot;,&quot;icon&quot;:&quot;panels-top-left&quot;,&quot;intro&quot;:&quot;维护页面、模块和运营物料，统一引用权威内容。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;C01&quot;,&quot;name&quot;:&quot;内容查询与引用&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;],&quot;summary&quot;:&quot;按内容标识、标题、分类及来源查询合集，查看状态后引用到页面或活动。&quot;,&quot;actions&quot;:[&quot;查询合集及内容详情&quot;,&quot;查看当前内容状态和被引用位置&quot;,&quot;选择合法内容用于页面、推荐或活动&quot;],&quot;fields&quot;:&quot;内容ID、合集ID、UUID、标题、分类、来源、状态&quot;,&quot;source&quot;:&quot;搜索片库后台：媒资管理／聚合查看；总体方案第4、6章&quot;,&quot;boundary&quot;:&quot;查询和引用主数据；源资产审核、版权及转码由权威系统维护。&quot;},
+      {&quot;id&quot;:&quot;C02&quot;,&quot;name&quot;:&quot;频道与页面&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;],&quot;summary&quot;:&quot;维护频道及页面，使用已支持模块完成首页、详情页编排与预览。&quot;,&quot;actions&quot;:[&quot;选择频道与目标页面&quot;,&quot;配置模块内容、顺序及适用终端&quot;,&quot;预览并提交审核，查看发布版本&quot;],&quot;fields&quot;:&quot;频道、页面、模块、内容引用、终端、语言、排序&quot;,&quot;source&quot;:&quot;当前CMS：频道管理；中台CMS：频道导航、内容运营管理；总体方案第6章&quot;,&quot;boundary&quot;:&quot;MVP采用已有模板；复杂组合模块不默认启用。&quot;},
+      {&quot;id&quot;:&quot;C03&quot;,&quot;name&quot;:&quot;模块与模板&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;统一查看并选用已支持的模板和模块，复用主题模块库。&quot;,&quot;actions&quot;:[&quot;查询可用模板与模块定义&quot;,&quot;查看适用终端和模块字段&quot;,&quot;在页面中选用并预览&quot;],&quot;fields&quot;:&quot;模板名称、模块类型、适用终端、版本、状态&quot;,&quot;source&quot;:&quot;当前CMS：主题模块库、模板管理；中台CMS模块能力&quot;,&quot;boundary&quot;:&quot;首期以已有模板的选择和参数配置为主；复杂DSL与新模板研发按需另评。&quot;},
+      {&quot;id&quot;:&quot;C04&quot;,&quot;name&quot;:&quot;运营素材&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;activity&quot;],&quot;summary&quot;:&quot;维护页面、活动所需的图片与展示文案，并管理终端及语言版本。&quot;,&quot;actions&quot;:[&quot;维护封面、角标、背景及活动图片&quot;,&quot;检查尺寸、终端与语言适配&quot;,&quot;查看素材引用并提交适用审核&quot;],&quot;fields&quot;:&quot;素材名称、类型、尺寸、终端、语言、引用对象&quot;,&quot;source&quot;:&quot;总体方案第6、10章；艾里斯AL05、AL13&quot;,&quot;boundary&quot;:&quot;运营展示素材与源视频资产分别管理。&quot;},
+      {&quot;id&quot;:&quot;C05&quot;,&quot;name&quot;:&quot;专题运营&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;content&quot;],&quot;summary&quot;:&quot;维护专题栏目及内容组合，复用页面编排和素材能力。&quot;,&quot;actions&quot;:[&quot;维护专题与关联栏目&quot;,&quot;编排专题内容并计划发布&quot;],&quot;fields&quot;:&quot;专题名称、关联栏目、内容、起止时间、状态&quot;,&quot;source&quot;:&quot;总体方案第6章；中台CMS栏目专区能力&quot;,&quot;boundary&quot;:&quot;沿用同一内容标识和发布流程，不重复维护源内容。&quot;},
+      {&quot;id&quot;:&quot;C06&quot;,&quot;name&quot;:&quot;节目与录制入口&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;查询节目单、回看及录制可用状态，按已接入专业服务提供运营入口。&quot;,&quot;actions&quot;:[&quot;查看频道节目单与回看窗口&quot;,&quot;查看录制状态及已授权的预约、取消入口&quot;],&quot;fields&quot;:&quot;频道、节目、播出时间、回看窗口、录制状态&quot;,&quot;source&quot;:&quot;总体方案第10、15、22章&quot;,&quot;boundary&quot;:&quot;节目单和录制后端保持专业分工；未接入的操作不提供可执行按钮。&quot;}
+    ]},
+    {&quot;id&quot;:&quot;rec&quot;,&quot;title&quot;:&quot;推荐运营&quot;,&quot;icon&quot;:&quot;sparkles&quot;,&quot;intro&quot;:&quot;围绕推荐位配置场景、策略和候选范围。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;R01&quot;,&quot;name&quot;:&quot;场景配置&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;rec&quot;,&quot;content&quot;],&quot;summary&quot;:&quot;配置推荐位置、候选范围、人工干预及兜底，并预览选定场景。&quot;,&quot;actions&quot;:[&quot;绑定页面推荐位与模块实例&quot;,&quot;维护人工内容和分类候选范围&quot;,&quot;预览结果并提交审核&quot;],&quot;fields&quot;:&quot;场景名称、页面位置、策略、候选范围、数量、兜底&quot;,&quot;source&quot;:&quot;总体方案第7章；当前CMS首屏内容池；中台CMS推荐池与推荐范围&quot;,&quot;boundary&quot;:&quot;首期采用人工精选与分类发现；未解释的旧池枚举不自动导入。&quot;},
+      {&quot;id&quot;:&quot;R02&quot;,&quot;name&quot;:&quot;策略模板&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;rec&quot;],&quot;summary&quot;:&quot;复用人工、分类等基础策略，后续接入已确认的模型推荐能力。&quot;,&quot;actions&quot;:[&quot;选择人工精选或分类模板&quot;,&quot;配置筛选、去重、排序和兜底&quot;,&quot;P1接入单一／混合模型、准实时更新与跨端画像&quot;],&quot;fields&quot;:&quot;策略类型、候选来源、排序、约束、版本&quot;,&quot;source&quot;:&quot;总体方案第7、7.1章及推荐专项设计&quot;,&quot;boundary&quot;:&quot;分桶和A/B实验不列MVP菜单；算法执行仍由推荐服务承载。&quot;}
+    ]},
+    {&quot;id&quot;:&quot;catalog&quot;,&quot;title&quot;:&quot;搜索与片库&quot;,&quot;icon&quot;:&quot;library&quot;,&quot;intro&quot;:&quot;区分片库展示配置、内容聚合查询和用户搜索服务。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;S01&quot;,&quot;name&quot;:&quot;片库管理&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;catalog&quot;,&quot;content&quot;],&quot;summary&quot;:&quot;维护片库展示入口、适用终端、根栏目、排序和启停状态。&quot;,&quot;actions&quot;:[&quot;按片库ID、名称、终端和展示状态查询&quot;,&quot;维护片库入口与根栏目关联&quot;,&quot;预览后按统一审核发布流程生效&quot;],&quot;fields&quot;:&quot;片库ID、名称、所属终端、根栏目、CP/SP、展示状态、排序&quot;,&quot;source&quot;:&quot;中台CMS：片库信息管理／片库管理，2026年12月2日已核查页面&quot;,&quot;boundary&quot;:&quot;片库展示状态不等于源内容上线或播放授权；计费权益引用权威服务。&quot;},
+      {&quot;id&quot;:&quot;S02&quot;,&quot;name&quot;:&quot;入口页标签&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;catalog&quot;],&quot;summary&quot;:&quot;维护不同平台、频道和分类下的入口标签、链接与排序。&quot;,&quot;actions&quot;:[&quot;按TagID、名称、平台、频道和分类查询&quot;,&quot;维护标签链接、排序和状态&quot;,&quot;经适用审核发布后跟踪终端展示&quot;],&quot;fields&quot;:&quot;平台、频道、分类、TagID、标签名称、链接、排序、状态&quot;,&quot;source&quot;:&quot;搜索片库后台：片库数据／入口页标签，2026年12月2日已核查字段和添加入口&quot;,&quot;boundary&quot;:&quot;复用已有标签标识；未确认枚举和组合标签语义按最小范围接入。&quot;},
+      {&quot;id&quot;:&quot;S03&quot;,&quot;name&quot;:&quot;精品标签与播单&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;catalog&quot;],&quot;summary&quot;:&quot;维护精品标签、父子关系及播单关联，控制展示顺序与上下线。&quot;,&quot;actions&quot;:[&quot;查询及维护精品标签&quot;,&quot;关联顶层标签、父标签与播单UUID&quot;,&quot;修改排序、提交上下线&quot;],&quot;fields&quot;:&quot;标签、排序、顶层标签、父标签、是否播单、播单UUID、状态&quot;,&quot;source&quot;:&quot;搜索片库后台：精品直达区／标签，2026年12月2日已核查列表与操作入口&quot;,&quot;boundary&quot;:&quot;精品标签与年度精选共用内容引用，但分别保留各自维护对象。&quot;},
+      {&quot;id&quot;:&quot;S04&quot;,&quot;name&quot;:&quot;屏蔽与年度精选&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;catalog&quot;],&quot;summary&quot;:&quot;申请合集屏蔽、查看审核结果，并按频道及年份维护精选坑位。&quot;,&quot;actions&quot;:[&quot;提交屏蔽或取消屏蔽申请&quot;,&quot;维护频道年度合集及锁位、上下线&quot;,&quot;采用已支持的模板执行批量校验&quot;],&quot;fields&quot;:&quot;合集ID、频道、年份、屏蔽作用域、审核状态、排序、锁位&quot;,&quot;source&quot;:&quot;总体方案第9.6章，艾里斯AL29至AL32&quot;,&quot;boundary&quot;:&quot;屏蔽审核在统一审核入口完成；取消局部屏蔽不恢复源媒资状态。&quot;},
+      {&quot;id&quot;:&quot;S05&quot;,&quot;name&quot;:&quot;搜索配置&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;catalog&quot;],&quot;summary&quot;:&quot;配置已接入的搜索筛选、排序及三语词库规则，复用搜索服务。&quot;,&quot;actions&quot;:[&quot;维护已确认的搜索建议及筛选规则&quot;,&quot;管理适用语言和搜索干预配置&quot;,&quot;按搜索契约验证结果&quot;],&quot;fields&quot;:&quot;语言、内容类型、筛选条件、排序、规则状态&quot;,&quot;source&quot;:&quot;总体方案第8、22章；当前搜索运营、词库管理仅核查到一级菜单&quot;,&quot;boundary&quot;:&quot;具体子功能为方案设计，未凭空认定旧后台已实现；语音能力按终端与搜索接口接入。&quot;},
+      {&quot;id&quot;:&quot;S06&quot;,&quot;name&quot;:&quot;检索验证&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;catalog&quot;,&quot;rec&quot;,&quot;content&quot;],&quot;summary&quot;:&quot;调用已接入的用户查询接口验证基础文本检索、结果过滤和无结果场景。&quot;,&quot;actions&quot;:[&quot;输入关键词及已授权上下文&quot;,&quot;查看结果、耗时和生效配置版本&quot;,&quot;核对已下线内容的过滤结果&quot;],&quot;fields&quot;:&quot;关键词、语言、分类、终端、返回结果、服务状态&quot;,&quot;source&quot;:&quot;总体方案第8、12章及M05最小场景&quot;,&quot;boundary&quot;:&quot;管理后台的聚合查询不代替用户搜索；接口未接入时标明不可验证。&quot;}
+    ]},
+    {&quot;id&quot;:&quot;activity&quot;,&quot;title&quot;:&quot;活动与触达&quot;,&quot;icon&quot;:&quot;megaphone&quot;,&quot;intro&quot;:&quot;统一配置活动入口、差异化展示和已接入的消息通道。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;A01&quot;,&quot;name&quot;:&quot;活动与弹窗&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;activity&quot;,&quot;content&quot;],&quot;summary&quot;:&quot;维护活动入口、图片弹窗、固定时段和基础频控。&quot;,&quot;actions&quot;:[&quot;维护名称、位置、图片与固定跳转目标&quot;,&quot;设置起止时间、设备日上限和关闭行为&quot;,&quot;预览、送审并启停&quot;],&quot;fields&quot;:&quot;活动名称、入口位置、图片、目标、起止时间、日上限、状态&quot;,&quot;source&quot;:&quot;当前CMS：统一活动窗口；总体方案第9.3章，艾里斯AL13至AL18&quot;,&quot;boundary&quot;:&quot;不确定时只采用图片、固定窗口和明确条件；复杂观察窗及人群编码可选。&quot;},
+      {&quot;id&quot;:&quot;A02&quot;,&quot;name&quot;:&quot;登录与分享&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;activity&quot;],&quot;summary&quot;:&quot;按平台与语言维护登录、分享渠道及其优先顺序。&quot;,&quot;actions&quot;:[&quot;选择已接入的平台和父子渠道&quot;,&quot;配置语言优先级与默认回落&quot;,&quot;核对终端实际拉起行为&quot;],&quot;fields&quot;:&quot;平台、渠道、子渠道、语言、优先级、默认项、状态&quot;,&quot;source&quot;:&quot;总体方案第9.1章，艾里斯AL01至AL03&quot;,&quot;boundary&quot;:&quot;仅使用已确认渠道及现有能力，不新增未经确认的第三方授权方式。&quot;},
+      {&quot;id&quot;:&quot;A03&quot;,&quot;name&quot;:&quot;直播运营&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;activity&quot;,&quot;content&quot;],&quot;summary&quot;:&quot;维护直播活动、房间与机位，使用默认皮肤和基础直播间组件。&quot;,&quot;actions&quot;:[&quot;关联活动、直播间和机位&quot;,&quot;维护分享图、入口、公告及已支持Tab／图标&quot;,&quot;配置手动起播、明确白名单和人数显隐&quot;],&quot;fields&quot;:&quot;活动ID、房间ID、机位、分享素材、皮肤、Tab、公告、可见范围&quot;,&quot;source&quot;:&quot;总体方案第9.2章，艾里斯AL04至AL12&quot;,&quot;boundary&quot;:&quot;完整皮肤与复杂组件仅在实际选用后接入；播放授权继续独立校验。&quot;},
+      {&quot;id&quot;:&quot;A04&quot;,&quot;name&quot;:&quot;链接管理&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;activity&quot;],&quot;summary&quot;:&quot;维护活动端内／H5链接、短链和失败回落，保留基础点击归因。&quot;,&quot;actions&quot;:[&quot;维护链接名称、活动标识和三语分享信息&quot;,&quot;使用已有唤起协议及固定落地页&quot;,&quot;查看、复制、停用与清理链接&quot;],&quot;fields&quot;:&quot;链接名称、长短链、活动标识、目标、分享图、状态&quot;,&quot;source&quot;:&quot;总体方案第9.4章，艾里斯AL21至AL23&quot;,&quot;boundary&quot;:&quot;默认固定H5或下载页回落，不新建安装检测SDK或多商店适配。&quot;},
+      {&quot;id&quot;:&quot;A05&quot;,&quot;name&quot;:&quot;推送任务&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;activity&quot;],&quot;summary&quot;:&quot;维护即时或定时消息，经双审后调用已确认的单一通道执行。&quot;,&quot;actions&quot;:[&quot;编辑载荷、明确目标名单和有效期&quot;,&quot;提交平台审核及内容安全审核&quot;,&quot;查看我的历史、复制、取消或终止任务&quot;],&quot;fields&quot;:&quot;标题、文案、目标名单、平台、时间、有效期、审核及发送状态&quot;,&quot;source&quot;:&quot;总体方案第9.5章，艾里斯AL24至AL28；统一事件设计第8.3章&quot;,&quot;boundary&quot;:&quot;受理与送达分开；外部结果不明时先核对，默认不自动补发。&quot;}
+    ]},
+    {&quot;id&quot;:&quot;release&quot;,&quot;title&quot;:&quot;审核与发布&quot;,&quot;icon&quot;:&quot;clipboard-check&quot;,&quot;intro&quot;:&quot;统一审核入口、发布计划与跨系统任务结果。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;P01&quot;,&quot;name&quot;:&quot;待审核&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;review&quot;],&quot;summary&quot;:&quot;按对象修订集中审核配置与物料，并记录意见和结论。&quot;,&quot;actions&quot;:[&quot;查看送审版本及预览证据&quot;,&quot;批准或退回并保留意见&quot;,&quot;P1按任务要求执行平台与内容安全双审&quot;],&quot;fields&quot;:&quot;业务对象、修订、提交人、审核类型、意见、结论&quot;,&quot;source&quot;:&quot;总体方案第11章及艾里斯AL26、AL30&quot;,&quot;boundary&quot;:&quot;编辑不可自审；统一入口保留原审批类型与职责，不改成一次通用批准。&quot;},
+      {&quot;id&quot;:&quot;P02&quot;,&quot;name&quot;:&quot;发布计划&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;,&quot;review&quot;],&quot;summary&quot;:&quot;管理已批准配置的即时或计划生效，以及取消和停用。&quot;,&quot;actions&quot;:[&quot;选择已批准修订及适用范围&quot;,&quot;登记发布计划与必要消费方&quot;,&quot;查看实际生效进度并受控取消&quot;],&quot;fields&quot;:&quot;对象、修订、快照、计划时间、生效范围、状态&quot;,&quot;source&quot;:&quot;总体方案第11章；统一事件设计第8.2章&quot;,&quot;boundary&quot;:&quot;保存、审核、发送与实际生效分别记录。&quot;},
+      {&quot;id&quot;:&quot;P03&quot;,&quot;name&quot;:&quot;任务追踪&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;,&quot;review&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;按发布、失效及推送任务查看各系统接收、应用和失败结果。&quot;,&quot;actions&quot;:[&quot;查看页面、推荐、搜索、触达各方实际版本&quot;,&quot;定位失败和部分完成任务&quot;,&quot;授权人员进入详情对账或重试&quot;],&quot;fields&quot;:&quot;任务ID、对象、任务类型、消费方、接收结果、应用版本、错误&quot;,&quot;source&quot;:&quot;统一事件消息处理架构设计第6、9章；总体方案第11、13章&quot;,&quot;boundary&quot;:&quot;Outbox、Inbox和队列仅在运维详情呈现；接收成功不等于业务生效。&quot;},
+      {&quot;id&quot;:&quot;P04&quot;,&quot;name&quot;:&quot;版本与恢复&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;,&quot;review&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;查看已发布快照和变更历史，恢复仍合法的配置版本。&quot;,&quot;actions&quot;:[&quot;对比配置版本及影响范围&quot;,&quot;校验当前内容与授权后发起恢复&quot;,&quot;跟踪新代次在各消费方的生效情况&quot;],&quot;fields&quot;:&quot;对象、原版本、新激活代次、恢复原因、执行结果&quot;,&quot;source&quot;:&quot;总体方案第11、19章；统一事件设计第7、8章&quot;,&quot;boundary&quot;:&quot;以新代次恢复配置，不复活失效内容或撤回同意。&quot;}
+    ]},
+    {&quot;id&quot;:&quot;data&quot;,&quot;title&quot;:&quot;数据与监控&quot;,&quot;icon&quot;:&quot;chart-no-axes-combined&quot;,&quot;intro&quot;:&quot;查看运营效果、异常任务和各专业服务的运行状态。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;D01&quot;,&quot;name&quot;:&quot;运营数据&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;按场景和版本查看曝光、点击、起播等基础指标，后续扩充归因分析。&quot;,&quot;actions&quot;:[&quot;按日期、内容和场景查看基础统计&quot;,&quot;区分正常推荐、兜底及触达结果&quot;,&quot;P1补充跨端画像与活动效果分析&quot;],&quot;fields&quot;:&quot;日期、业务场景、配置版本、曝光、点击、起播&quot;,&quot;source&quot;:&quot;总体方案第12、18章&quot;,&quot;boundary&quot;:&quot;复用权威数据口径，不把模拟指标当成真实运营数据。&quot;},
+      {&quot;id&quot;:&quot;D02&quot;,&quot;name&quot;:&quot;任务异常&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;content&quot;,&quot;rec&quot;,&quot;catalog&quot;,&quot;activity&quot;,&quot;review&quot;,&quot;ops&quot;],&quot;summary&quot;:&quot;集中定位发布失败、状态差异及待人工处理事项。&quot;,&quot;actions&quot;:[&quot;查看超时、失败、隔离和外部结果不明任务&quot;,&quot;跳转任务详情确认影响并记录处置&quot;,&quot;向授权运维发起对账或补偿&quot;],&quot;fields&quot;:&quot;任务、影响对象、异常类别、发生时间、责任方、处置状态&quot;,&quot;source&quot;:&quot;统一事件设计第7、10章&quot;,&quot;boundary&quot;:&quot;业务人员只处理授权范围；技术补投与重试权限不随菜单可见自动授予。&quot;},
+      {&quot;id&quot;:&quot;D03&quot;,&quot;name&quot;:&quot;系统监控&quot;,&quot;phase&quot;:&quot;P1&quot;,&quot;roles&quot;:[&quot;ops&quot;],&quot;summary&quot;:&quot;整合服务、消息和基础设施监控，定位积压、延迟及状态同步问题。&quot;,&quot;actions&quot;:[&quot;查看服务可用性和消息最老未应用时长&quot;,&quot;查看必要订阅、版本差异及状态失效耗时&quot;,&quot;进入既有监控平台的授权详情&quot;],&quot;fields&quot;:&quot;服务、延迟、积压、失败率、版本差异、告警&quot;,&quot;source&quot;:&quot;总体方案第17、18章；统一事件设计第10章&quot;,&quot;boundary&quot;:&quot;P0保留闭环所需基础异常；完整监控按P1集成，生产安全门槛不因此豁免。&quot;}
+    ]},
+    {&quot;id&quot;:&quot;system&quot;,&quot;title&quot;:&quot;系统管理&quot;,&quot;icon&quot;:&quot;settings&quot;,&quot;intro&quot;:&quot;维护统一权限、业务字典、终端策略和语言配置。&quot;,&quot;items&quot;:[
+      {&quot;id&quot;:&quot;U01&quot;,&quot;name&quot;:&quot;账号与角色&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;ops&quot;],&quot;summary&quot;:&quot;统一人员、角色、菜单、操作及资源范围授权。&quot;,&quot;actions&quot;:[&quot;分配角色和可操作资源&quot;,&quot;控制菜单、按钮及API权限&quot;,&quot;查看账户状态和权限变更记录&quot;],&quot;fields&quot;:&quot;账户、角色、实例、资源范围、操作权限&quot;,&quot;source&quot;:&quot;当前CMS系统管理；总体方案第5、16章&quot;,&quot;boundary&quot;:&quot;服务端检查实例和对象范围；隐藏菜单不能替代权限校验。&quot;},
+      {&quot;id&quot;:&quot;U02&quot;,&quot;name&quot;:&quot;平台与渠道&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;ops&quot;],&quot;summary&quot;:&quot;维护平台、父子渠道、CP/SP及资源映射，避免重复字典。&quot;,&quot;actions&quot;:[&quot;维护平台与父子渠道字典&quot;,&quot;维护CP/SP及授权资源映射&quot;,&quot;查看在用引用并控制停用&quot;],&quot;fields&quot;:&quot;平台、渠道、子渠道、CP/SP、映射、状态&quot;,&quot;source&quot;:&quot;总体方案第5、9.1章，艾里斯AL01、AL02&quot;,&quot;boundary&quot;:&quot;业务实例TV／Radio与渠道、终端分别建模；商业结算仍由专业系统承接。&quot;},
+      {&quot;id&quot;:&quot;U03&quot;,&quot;name&quot;:&quot;终端策略&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;ops&quot;,&quot;content&quot;],&quot;summary&quot;:&quot;维护已支持终端的基础展示策略和底部导航，复用现有模板契约。&quot;,&quot;actions&quot;:[&quot;选择终端与适用版本&quot;,&quot;配置基础策略及已支持导航项&quot;,&quot;预览并通过统一流程发布&quot;],&quot;fields&quot;:&quot;终端、版本、基础策略、底部导航、配置状态&quot;,&quot;source&quot;:&quot;当前CMS：终端管理、终端策略、底部导航栏首页快捷入口&quot;,&quot;boundary&quot;:&quot;首期复用已支持策略，完整终端适配按总体P1范围交付。&quot;},
+      {&quot;id&quot;:&quot;U04&quot;,&quot;name&quot;:&quot;语言与词条&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;ops&quot;,&quot;content&quot;,&quot;activity&quot;],&quot;summary&quot;:&quot;提供语言模型及默认回落配置，P1完善阿拉伯语、法语、英语词条运营。&quot;,&quot;actions&quot;:[&quot;配置适用语言和缺词回落&quot;,&quot;P1维护产品线与Key对应译文&quot;,&quot;按有效状态下发并筛选导出&quot;],&quot;fields&quot;:&quot;产品线、Key、语言、译文、默认项、有效状态&quot;,&quot;source&quot;:&quot;总体方案第9.4、10章，艾里斯AL19、AL20&quot;,&quot;boundary&quot;:&quot;首期预留模型；三语交付仍列P1，不新建机器翻译采购或热更新平台。&quot;},
+      {&quot;id&quot;:&quot;U05&quot;,&quot;name&quot;:&quot;集成与字典&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;ops&quot;],&quot;summary&quot;:&quot;维护必要数据字典和已接入服务映射，登记事件契约及消费方。&quot;,&quot;actions&quot;:[&quot;维护受控字典和服务映射&quot;,&quot;登记消息类型与必要消费方&quot;,&quot;P1复用已有数据抓取配置和对账接口&quot;],&quot;fields&quot;:&quot;字典、服务、接口版本、事件类型、消费方、状态&quot;,&quot;source&quot;:&quot;当前CMS：数据抓取配置；统一事件设计第3、9章；艾里斯AL33&quot;,&quot;boundary&quot;:&quot;敏感凭据不作为普通表单字段明文展示；查询入口不触发全量发布。&quot;},
+      {&quot;id&quot;:&quot;U06&quot;,&quot;name&quot;:&quot;审计日志&quot;,&quot;phase&quot;:&quot;P0&quot;,&quot;roles&quot;:[&quot;ops&quot;,&quot;review&quot;],&quot;summary&quot;:&quot;查看配置变更、审核、发布及异常处置记录，并关联到原对象。&quot;,&quot;actions&quot;:[&quot;按对象、人员和动作查询日志&quot;,&quot;查看版本及任务关联&quot;,&quot;按授权导出审计记录&quot;],&quot;fields&quot;:&quot;操作者、时间、动作、对象、版本、结果&quot;,&quot;source&quot;:&quot;当前CMS：日志管理；总体方案第16章&quot;,&quot;boundary&quot;:&quot;保留真实结果与必要证据，不提供删除审计的普通运营入口。&quot;}
+    ]}
+  ]
+  &lt;/script&gt;
+  &lt;script&gt;
+  (()=&gt;{
+    const root=document.getElementById('streaming-ops-nav');
+    const groups=JSON.parse(root.querySelector('#ops-menu-data').textContent);
+    const nav=root.querySelector('#ops-nav');
+    const main=root.querySelector('#ops-main');
+    const instance=root.querySelector('#ops-instance');
+    const state={group:'catalog',leaf:null,instance:'tv',mvpOnly:false,role:'all'};
+    const saved=window.openai?.widgetState;
+    if(saved?.modelContent?.menuDesign==='streamops-v1')Object.assign(state,saved.privateContent||{});
+    const roles={all:'方案总览',content:'内容运营',rec:'推荐运营',catalog:'搜索片库',activity:'活动运营',review:'审核发布',ops:'系统运维'};
+    const esc=v=&gt;String(v).replace(/[&amp;&lt;&gt;&quot;']/g,c=&gt;({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'}[c]));
+    function visible(){return groups.map(g=&gt;({...g,items:g.items.filter(i=&gt;(!state.mvpOnly||i.phase==='P0')&amp;&amp;(state.role==='all'||i.roles.includes(state.role)))})).filter(g=&gt;g.items.length);}
+    function persist(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{menuDesign:'streamops-v1',selectedGroup:state.group,selectedMenu:state.leaf,instance:state.instance,mvpOnly:state.mvpOnly,role:state.role},privateContent:{...state}}).catch(()=&gt;{});}
+    function render(){
+      if(!roles[state.role])state.role='all';
+      if(!['tv','radio'].includes(state.instance))state.instance='tv';
+      const shown=visible();
+      let group=shown.find(g=&gt;g.id===state.group)||shown[0];
+      state.group=group.id;
+      const leaf=group.items.find(i=&gt;i.id===state.leaf)||null;
+      if(!leaf)state.leaf=null;
+      instance.value=state.instance;
+      const localMvp=root.querySelector('#ops-local-mvp');if(localMvp)localMvp.checked=state.mvpOnly;
+      const localRole=root.querySelector('#ops-local-role');if(localRole)localRole.value=state.role;
+      nav.innerHTML=shown.map(g=&gt;`&lt;section class=&quot;ops-group&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ops-group-button ${g.id===state.group?'is-active':''}&quot; data-group=&quot;${g.id}&quot; aria-expanded=&quot;${g.id===state.group}&quot;&gt;&lt;i data-lucide=&quot;${g.icon}&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;span&gt;${esc(g.title)}&lt;/span&gt;&lt;span class=&quot;ops-arrow&quot; aria-hidden=&quot;true&quot;&gt;${g.id===state.group?'⌄':'›'}&lt;/span&gt;&lt;/button&gt;${g.id===state.group?`&lt;div class=&quot;ops-children&quot;&gt;${g.items.map(i=&gt;`&lt;button type=&quot;button&quot; class=&quot;ops-leaf ${i.id===state.leaf?'is-active':''}&quot; data-leaf=&quot;${i.id}&quot; ${i.id===state.leaf?'aria-current=&quot;page&quot;':''}&gt;${esc(i.name)}&lt;span class=&quot;ops-phase&quot;&gt;${i.phase}&lt;/span&gt;&lt;/button&gt;`).join('')}&lt;/div&gt;`:''}&lt;/section&gt;`).join('');
+      const bread=`${state.instance==='tv'?'电视 TV':'广播 Radio'} / ${esc(group.title)}${leaf?' / '+esc(leaf.name):''}`;
+      const heading=`&lt;div class=&quot;ops-breadcrumb&quot;&gt;${bread}&lt;/div&gt;&lt;div class=&quot;ops-heading&quot;&gt;&lt;h2&gt;${esc(leaf?leaf.name:group.title)}&lt;/h2&gt;${leaf?'&lt;button type=&quot;button&quot; class=&quot;ops-back&quot; data-back&gt;本组功能清单&lt;/button&gt;':''}&lt;/div&gt;&lt;p class=&quot;ops-description&quot;&gt;${esc(leaf?leaf.summary:group.intro)}&lt;/p&gt;`;
+      if(leaf){
+        main.innerHTML=heading+`&lt;section class=&quot;ops-section&quot;&gt;&lt;h3&gt;功能与操作&lt;/h3&gt;&lt;ul class=&quot;ops-points&quot;&gt;${leaf.actions.map(a=&gt;'&lt;li&gt;'+esc(a)+'&lt;/li&gt;').join('')}&lt;/ul&gt;&lt;/section&gt;&lt;section class=&quot;ops-section&quot;&gt;&lt;h3&gt;页面设计信息&lt;/h3&gt;&lt;dl class=&quot;ops-detail&quot;&gt;&lt;dt&gt;主要字段&lt;/dt&gt;&lt;dd&gt;${esc(leaf.fields)}&lt;/dd&gt;&lt;dt&gt;交付范围&lt;/dt&gt;&lt;dd&gt;${leaf.phase==='P0'?'P0 基础闭环；扩展项按说明分期':'P1 完整融合与CPT补齐'}&lt;/dd&gt;&lt;dt&gt;授权角色&lt;/dt&gt;&lt;dd&gt;${leaf.roles.map(r=&gt;roles[r]).join('、')}&lt;/dd&gt;&lt;dt&gt;能力来源&lt;/dt&gt;&lt;dd&gt;${esc(leaf.source)}&lt;/dd&gt;&lt;dt&gt;职责边界&lt;/dt&gt;&lt;dd&gt;${esc(leaf.boundary)}&lt;/dd&gt;&lt;/dl&gt;&lt;/section&gt;`;
+      }else{
+        main.innerHTML=heading+`&lt;section class=&quot;ops-section&quot;&gt;&lt;h3&gt;二级菜单与功能列表&lt;/h3&gt;&lt;table class=&quot;ops-table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;二级菜单&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;功能说明&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;阶段&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${group.items.map(i=&gt;`&lt;tr&gt;&lt;td&gt;&lt;button type=&quot;button&quot; class=&quot;ops-link&quot; data-leaf=&quot;${i.id}&quot;&gt;${esc(i.name)}&lt;/button&gt;&lt;/td&gt;&lt;td&gt;${esc(i.summary)}&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ops-phase&quot;&gt;${i.phase}&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;`).join('')}&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;`;
+      }
+      main.insertAdjacentHTML('beforeend',`&lt;div class=&quot;ops-legend&quot;&gt;P0 为首期基础范围，P1 为后续融合范围。${state.mvpOnly?'当前仅显示P0入口。':''}${state.role!=='all'?'当前预览角色：'+roles[state.role]+'。':''}&lt;/div&gt;`);
+      if(window.lucide)window.lucide.createIcons({attrs:{width:16,height:16}});
+    }
+    root.addEventListener('click',e=&gt;{
+      const group=e.target.closest('[data-group]');
+      const leaf=e.target.closest('[data-leaf]');
+      const back=e.target.closest('[data-back]');
+      if(group){state.group=group.dataset.group;state.leaf=null;render();persist();}
+      else if(leaf){state.leaf=leaf.dataset.leaf;render();persist();}
+      else if(back){state.leaf=null;render();persist();}
+    });
+    instance.addEventListener('change',()=&gt;{state.instance=instance.value;render();persist();});
+    window.addEventListener('openai:set_globals',e=&gt;{const next=e.detail?.globals?.widgetState;if(next?.modelContent?.menuDesign==='streamops-v1'){Object.assign(state,next.privateContent||{});render();}});
+    render();
+    
+    const controls=document.createElement('div');
+    controls.className='ops-local-controls';
+    controls.setAttribute('aria-label','原型预览选项');
+    controls.innerHTML='&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ops-local-mvp&quot;&gt; 只看首期MVP&lt;/label&gt;&lt;label for=&quot;ops-local-role&quot;&gt;预览角色 &lt;select id=&quot;ops-local-role&quot;&gt;'+Object.entries(roles).map(([value,label])=&gt;'&lt;option value=&quot;'+value+'&quot;&gt;'+label+'&lt;/option&gt;').join('')+'&lt;/select&gt;&lt;/label&gt;&lt;span&gt;本地静态原型&lt;/span&gt;';
+    root.querySelector('.ops-topbar').after(controls);
+    const mvpControl=controls.querySelector('#ops-local-mvp');
+    const roleControl=controls.querySelector('#ops-local-role');
+    mvpControl.checked=state.mvpOnly;roleControl.value=state.role;
+    mvpControl.addEventListener('change',()=&gt;{state.mvpOnly=mvpControl.checked;render();persist();});
+    roleControl.addEventListener('change',()=&gt;{state.role=roleControl.value;render();persist();});
+
+  })();
+  &lt;/script&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = '.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]';
+  const disabled = ':disabled,[aria-disabled=&quot;true&quot;]';
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest('[role=&quot;tablist&quot;]').querySelectorAll('[role=&quot;tab&quot;]')) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest('[role=&quot;tablist&quot;]').querySelectorAll('[role=&quot;tab&quot;]'),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll('.nav[role=&quot;tablist&quot;]')) {
+    const selected =
+      list.querySelector('[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]') ??
+      list.querySelector('[role=&quot;tab&quot;].active') ??
+      list.querySelector('[role=&quot;tab&quot;]');
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown's legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>
